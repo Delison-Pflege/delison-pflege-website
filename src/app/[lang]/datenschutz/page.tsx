@@ -103,23 +103,37 @@ export default async function DatenschutzPage({ params }: LangParams) {
         <Confirmed value={privacy.hostingProvider} label="Hosting-Anbieter und Serverstandort">
           {privacy.hostingProvider}
         </Confirmed>
-        . Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.{' '}
+        . Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO (Data
+        Processing Addendum).{' '}
         <ReviewNote>
-          AV-Vertrag abschließen und Serverstandort in der EU/im EWR bestätigen.
+          Render-DPA im Render-Dashboard abschließen (für alle Tarife verfügbar) und diesen
+          Abschnitt rechtlich prüfen lassen.
         </ReviewNote>
       </p>
       <p>
-        Beim Aufruf der Website werden technisch notwendige Daten verarbeitet, die Ihr Browser
-        übermittelt: IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite, übertragene
-        Datenmenge, Referrer-URL sowie Browsertyp und Betriebssystem. Diese Daten dienen dazu, die
-        Website auszuliefern und ihre Sicherheit und Stabilität zu gewährleisten. Rechtsgrundlage
-        ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im sicheren Betrieb der
-        Website. In den Logfiles wird die IP-Adresse nur gekürzt gespeichert. Die Logfiles werden
-        nach{' '}
+        Render Services, Inc. hat ihren Sitz in den USA. Auch wenn die Website in Frankfurt am Main
+        betrieben wird, ist ein Zugriff aus den USA, etwa im Rahmen von Wartung und Support, nicht
+        ausgeschlossen. Render ist nach dem EU-U.S. Data Privacy Framework zertifiziert; für
+        Übermittlungen an zertifizierte Unternehmen besteht ein Angemessenheitsbeschluss der
+        EU-Kommission (Art. 45 DSGVO). Render stützt Übermittlungen in die USA nach eigenen Angaben
+        auf dieses Abkommen und/oder auf Standarddatenschutzklauseln (Art. 46 DSGVO).
+      </p>
+      <p>
+        Beim Aufruf der Website verarbeitet unser Hosting-Anbieter technisch notwendige Daten, die
+        Ihr Browser übermittelt, insbesondere Ihre IP-Adresse sowie Datum und Uhrzeit des Abrufs und
+        die aufgerufene Seite. Diese Daten dienen dazu, die Website auszuliefern und ihre Sicherheit
+        und Stabilität zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser
+        berechtigtes Interesse liegt im sicheren Betrieb der Website.
+      </p>
+      <p>
+        Einzelne Seitenaufrufe werden in unserem Tarif nicht protokolliert (keine
+        Zugriffs-Logfiles). Die Website schreibt lediglich technische Betriebsmeldungen, etwa
+        Fehlermeldungen, in ein Protokoll; diese enthalten weder IP-Adressen noch Formularinhalte
+        und werden nach{' '}
         <Confirmed value={privacy.serverLogRetention} label="Speicherdauer der Logfiles">
           {privacy.serverLogRetention}
         </Confirmed>{' '}
-        gelöscht, sofern sie nicht zur Aufklärung eines Sicherheitsvorfalls benötigt werden.
+        automatisch gelöscht.
       </p>
       <p>
         Die Verbindung zu dieser Website ist durch TLS verschlüsselt. Sie erkennen dies am

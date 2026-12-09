@@ -33,7 +33,7 @@ export const company = {
   officeHours: null as { days: string; hours: string }[] | null,
   legal: {
     /** Vertretungsberechtigte Geschäftsführung (full names) – required for the Impressum */
-    managingDirectors: null as string | null,
+    managingDirectors: 'Eldin Delic' as string | null,
     /** e.g. "Amtsgericht …" – take it from the register extract, do not guess */
     registerCourt: null as string | null,
     registerNumber: 'HRB 292610 B',
@@ -49,11 +49,12 @@ export const company = {
  * "Datenschutzerklärung passend zur tatsächlichen Technik"). Fill in before launch.
  */
 export const privacy = {
-  lastUpdated: '5. Dezember 2026',
-  /** Hosting company and location, e.g. "Hetzner Online GmbH, Rechenzentrum in Deutschland" */
-  hostingProvider: null as string | null,
-  /** How long the web server keeps access logs, e.g. "7 Tagen" */
-  // Set by deploy/Caddyfile (roll_keep_for 168h) – change both together
+  lastUpdated: '9. Dezember 2026',
+  /** Hosting company and location (live site: Render, region frankfurt – see render.yaml) */
+  hostingProvider: 'Render Services, Inc. (USA), Serverstandort Frankfurt am Main, Deutschland' as
+    string | null,
+  /** How long the host keeps the app's logs. Render Hobby workspace: 7 days (Pro: 14, Scale: 30).
+   * Change this if the Render workspace plan changes. */
   serverLogRetention: '7 Tagen' as string | null,
   /** Mail service that delivers form submissions, e.g. "mailbox.org (Heinlein Hosting GmbH), Berlin" */
   mailProvider: null as string | null,
