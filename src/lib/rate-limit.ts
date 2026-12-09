@@ -6,9 +6,18 @@ import 'server-only'
  * Only a hash-free IP key is held, in memory, for the window length – nothing is persisted.
  */
 const hits = new Map<string, number[]>()
+let lastSweep = 0
 
 export function rateLimit(key: string, limit = 5, windowMs = 10 * 60 * 1000): boolean {
   const now = Date.now()
+
+  // Forget IPs whose window has passed (at most once a minute), so no address stays in
+  // memory longer than the window – this is what the privacy policy promises ("einige Minuten").
+  if (now - lastSweep > 60 * 1000) {
+    lastSweep = now
+    for (const [k, v] of hits) if (v.every((t) => now - t >= windowMs)) hits.delete(k)
+  }
+
   const recent = (hits.get(key) || []).filter((t) => now - t < windowMs)
   if (recent.length >= limit) {
     hits.set(key, recent)
@@ -16,10 +25,5 @@ export function rateLimit(key: string, limit = 5, windowMs = 10 * 60 * 1000): bo
   }
   recent.push(now)
   hits.set(key, recent)
-
-  // Housekeeping so the map cannot grow without bound
-  if (hits.size > 5000) {
-    for (const [k, v] of hits) if (v.every((t) => now - t >= windowMs)) hits.delete(k)
-  }
   return true
 }
