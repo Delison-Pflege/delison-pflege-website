@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Blocks commits that contain .env files – even ones forced in with `git add -f`.
+# Then runs the global pre-commit hook (~/.githooks/pre-commit) if there is one.
+set -uo pipefail
+. "$(dirname "$0")/env-guard.sh"
+
+bad=()
+while IFS= read -r f; do
+  [ -n "$f" ] && is_env_file "$f" && bad+=("$f")
+done < <(git diff --cached --name-only --diff-filter=ACMR)
+
+if [ ${#bad[@]} -gt 0 ]; then
+  echo "pre-commit: BLOCKED – environment/secret file(s) staged:" >&2
+  printf '  %s\n' "${bad[@]}" >&2
+  echo "Remove with: git rm --cached <file>   (only *.example templates may be committed)" >&2
+  exit 1
+fi
+
+global="$HOME/.githooks/pre-commit"
+if [ -x "$global" ] && [ "$(cd "$(dirname "$0")" && pwd)" != "$(cd "$(dirname "$global")" && pwd)" ]; then
+  exec "$global" "$@"
+fi
+exit 0
