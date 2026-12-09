@@ -35,7 +35,7 @@ export const company = {
     /** Vertretungsberechtigte Geschäftsführung (full names) – required for the Impressum */
     managingDirectors: 'Eldin Delic' as string | null,
     /** e.g. "Amtsgericht …" – take it from the register extract, do not guess */
-    registerCourt: null as string | null,
+    registerCourt: 'Amtsgericht Charlottenburg (Berlin)' as string | null,
     registerNumber: 'HRB 292610 B',
     /** Only if one has been issued */
     vatId: null as string | null,
