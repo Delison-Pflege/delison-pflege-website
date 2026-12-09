@@ -1,0 +1,33 @@
+# systemd service for the DELISON website (Next.js standalone server).
+# Installed by server-setup.sh to /etc/systemd/system/delison-web.service.
+# The site listens only on 127.0.0.1:3000; Caddy is the only public entry point.
+
+[Unit]
+Description=DELISON website (Next.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=delison
+Group=delison
+WorkingDirectory=/srv/delison/current
+EnvironmentFile=/etc/delison/site.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+
+# Hardening: the app may only write inside /srv/delison (Next.js image cache)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/delison
+ProtectKernelTunables=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

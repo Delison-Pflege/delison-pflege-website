@@ -1,0 +1,15 @@
+# Netlify = STAGING ONLY (https://staging.delison-pflegedienst.de).
+# The live site runs on Render (render.yaml) – see DEPLOYMENT.md.
+#
+# Set these in the Netlify UI (Site configuration → Environment variables), NOT here:
+#   NEXT_PUBLIC_SERVER_URL = https://staging.delison-pflegedienst.de
+#   STAGING_PASSWORD       = <password for DELISON reviewers>
+# Never set NEXT_PUBLIC_SITE_ENV=production on Netlify: staging must stay noindex,
+# show placeholders and keep the password.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"

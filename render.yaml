@@ -1,0 +1,53 @@
+# Render Blueprint – LIVE site (https://www.delison-pflegedienst.de).
+# Staging stays on Netlify (netlify.toml). Setup steps: DEPLOYMENT.md, section 2.
+#
+# Render → New → Blueprint → pick this repository. Render reads this file, creates the service and
+# asks once for every variable marked `sync: false` (secrets never live in the repository).
+services:
+  - type: web
+    name: delison-web
+    runtime: node
+    # Data centre in Germany (GDPR). Cannot be changed after the service is created.
+    region: frankfurt
+    # Smallest paid plan (0.5 CPU, 512 MB, legacy name "Starter"). Paid plans never sleep;
+    # do NOT switch to `free`: it sleeps after 15 minutes and visitors then wait about a minute.
+    plan: 0.5c-512mb
+    # Node version comes from .nvmrc (24).
+    # Dev dependencies (TypeScript) are needed for the build. The standalone server then needs
+    # the static assets and /public copied next to it (same as deploy/deploy.sh on a VPS).
+    buildCommand: >-
+      npm ci --include=dev &&
+      npm run build &&
+      cp -a .next/static .next/standalone/.next/static &&
+      cp -a public .next/standalone/public
+    startCommand: node .next/standalone/server.js
+    healthCheckPath: /
+    envVars:
+      # Next's standalone server binds to $HOSTNAME; force all interfaces so Render can reach it.
+      # (Render provides PORT itself.)
+      - key: HOSTNAME
+        value: 0.0.0.0
+      - key: NEXT_TELEMETRY_DISABLED
+        value: '1'
+      # Live mode: indexable, no placeholders, legal launch gate active.
+      # The build FAILS on purpose while Impressum/Datenschutz data is missing (src/content/site.ts).
+      - key: NEXT_PUBLIC_SITE_ENV
+        value: production
+      - key: NEXT_PUBLIC_SERVER_URL
+        value: https://www.delison-pflegedienst.de
+      # Form e-mail (SMTP). Entered once in the Render dashboard when the Blueprint is created.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: '587'
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: MAIL_TO_REQUESTS
+        sync: false
+      - key: MAIL_TO_APPLICATIONS
+        sync: false
+      # STAGING_PASSWORD is deliberately absent: the live site has no password.

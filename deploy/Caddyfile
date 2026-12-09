@@ -1,0 +1,26 @@
+# Caddy web server for the DELISON live site. Installed by server-setup.sh to /etc/caddy/Caddyfile.
+# Caddy fetches and renews the HTTPS certificates automatically (brief section 10).
+# Requirement: DNS for both names already points to this server (see DEPLOYMENT.md).
+
+# Bare domain → canonical www address (the flier prints www.delison-pflegedienst.de)
+delison-pflegedienst.de {
+	redir https://www.delison-pflegedienst.de{uri} permanent
+}
+
+www.delison-pflegedienst.de {
+	encode
+	reverse_proxy 127.0.0.1:3000
+
+	# Access log for security only: IP addresses shortened before writing,
+	# files deleted after 7 days. Matches the privacy policy ("Server-Logfiles").
+	log {
+		output file /var/log/caddy/delison-access.log {
+			roll_keep_for 168h
+		}
+		format filter {
+			request>remote_ip ip_mask 24 48
+			request>client_ip ip_mask 24 48
+			request>headers>X-Forwarded-For ip_mask 24 48
+		}
+	}
+}
