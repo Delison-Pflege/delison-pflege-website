@@ -63,8 +63,14 @@ export default async function DatenschutzPage({ params }: LangParams) {
       <h2>2. Datenschutzbeauftragte/r</h2>
       {dpo ? (
         <p>
-          {dpo.name}
-          <br />
+          {dpo.name ? (
+            <>
+              {dpo.name}
+              <br />
+            </>
+          ) : (
+            'Sie erreichen unsere/n Datenschutzbeauftragte/n unter:'
+          )}{' '}
           E-Mail: <a href={`mailto:${dpo.email}`}>{dpo.email}</a>
         </p>
       ) : (
@@ -167,7 +173,12 @@ export default async function DatenschutzPage({ params }: LangParams) {
         <Confirmed value={privacy.mailProvider} label="E-Mail-Dienst">
           {privacy.mailProvider}
         </Confirmed>
-        . Auf dem Webserver werden die Formularinhalte nicht gespeichert. Anfragen bewahren wir auf,
+        .{' '}
+        <ReviewNote>
+          Im Google-Admin-Konto die Datenverarbeitungsbedingungen (Cloud Data Processing Addendum)
+          akzeptieren; eine mögliche Übermittlung in die USA rechtlich prüfen lassen.
+        </ReviewNote>{' '}
+        Auf dem Webserver werden die Formularinhalte nicht gespeichert. Anfragen bewahren wir auf,
         solange es für die Bearbeitung erforderlich ist, und löschen sie anschließend nach{' '}
         <Confirmed value={privacy.requestRetention} label="Speicherdauer der Anfragen">
           {privacy.requestRetention}

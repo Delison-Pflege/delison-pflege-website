@@ -57,13 +57,17 @@ export const privacy = {
    * Change this if the Render workspace plan changes. */
   serverLogRetention: '7 Tagen' as string | null,
   /** Mail service that delivers form submissions, e.g. "mailbox.org (Heinlein Hosting GmbH), Berlin" */
-  mailProvider: null as string | null,
+  mailProvider: 'Google Workspace (Google Ireland Limited, Dublin, Irland)' as string | null,
   /** How long care requests are kept in the DELISON inbox, e.g. "sechs Monate nach Abschluss der Anfrage" */
-  requestRetention: null as string | null,
+  requestRetention: 'drei Monaten' as string | null,
   /** How long applications are kept after a decision, e.g. "sechs Monate nach Abschluss des Verfahrens" */
-  applicationRetention: null as string | null,
+  applicationRetention: 'sechs Monaten' as string | null,
   /** Data protection officer – likely required for a care service (health data as core activity, Art. 37 DSGVO) */
-  dataProtectionOfficer: null as { name: string; email: string } | null,
+  // Name is optional: Art. 37(7) DSGVO only requires publishing the contact details
+  dataProtectionOfficer: { name: null, email: 'delisonpflege@gmail.com' } as {
+    name: string | null
+    email: string
+  } | null,
 }
 
 /** Everything that must be confirmed before the legal pages may go live. */
