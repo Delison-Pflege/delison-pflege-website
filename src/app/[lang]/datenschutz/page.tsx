@@ -95,7 +95,7 @@ export default async function DatenschutzPage({ params }: LangParams) {
         </li>
         <li>
           Karten sind nicht eingebettet. Eine Karte wird nur geöffnet, wenn Sie den entsprechenden
-          Link anklicken (siehe Abschnitt 8).
+          Link anklicken (siehe Abschnitt 9).
         </li>
         <li>
           Formulareingaben werden per E-Mail an uns übermittelt und nicht auf dem Webserver
@@ -151,16 +151,25 @@ export default async function DatenschutzPage({ params }: LangParams) {
         Wenn Sie uns über das Formular eine Anfrage senden, verarbeiten wir die Angaben, die Sie
         dort machen: Name, Telefonnummer oder E-Mail-Adresse, ob Sie als betroffene
         Person/Angehörige oder als Klinik/Kooperationspartner anfragen, den gewünschten
-        Leistungsbereich sowie – freiwillig – Postleitzahl und gewünschte Rückrufzeit. Wir verwenden
-        diese Daten ausschließlich, um Ihre Anfrage zu bearbeiten und mit Ihnen Kontakt aufzunehmen.
+        Leistungsbereich sowie – freiwillig – Postleitzahl und gewünschte Rückrufzeit. Zusätzlich
+        übermitteln wir, in welcher Sprache Sie die Website genutzt haben, damit wir Sie möglichst
+        in Ihrer Sprache ansprechen können. Wir verwenden diese Daten ausschließlich, um Ihre
+        Anfrage zu bearbeiten und mit Ihnen Kontakt aufzunehmen.
       </p>
       <p>
         Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher Maßnahmen auf
-        Ihre Anfrage) sowie Art. 6 Abs. 1 lit. f DSGVO (Beantwortung von Anfragen).{' '}
+        Ihre Anfrage) sowie Art. 6 Abs. 1 lit. f DSGVO (Beantwortung von Anfragen).
+      </p>
+      <p>
+        Die Wahl eines Leistungsbereichs (zum Beispiel außerklinische Intensivpflege) kann
+        Rückschlüsse auf den Gesundheitszustand der zu versorgenden Person zulassen. Solche Angaben
+        verarbeiten wir nur, soweit dies für die Anbahnung und Planung einer pflegerischen
+        Versorgung erforderlich ist, auf Grundlage von Art. 9 Abs. 2 lit. h DSGVO i. V. m. § 22 Abs.
+        1 Nr. 1 lit. b BDSG. Sie werden nur von Personen bearbeitet, die einer beruflichen
+        Schweigepflicht unterliegen oder zur Vertraulichkeit verpflichtet sind.{' '}
         <ReviewNote>
-          Die Auswahl eines Leistungsbereichs (z. B. Intensivpflege) kann Rückschlüsse auf die
-          Gesundheit zulassen. Rechtsgrundlage nach Art. 9 DSGVO und ggf. Einwilligung juristisch
-          prüfen (Pflichtenheft, Abschnitt 08).
+          Rechtsgrundlage nach Art. 9 DSGVO juristisch bestätigen lassen (Pflichtenheft, Abschnitt
+          08).
         </ReviewNote>
       </p>
       <p>
@@ -172,14 +181,10 @@ export default async function DatenschutzPage({ params }: LangParams) {
         nutzen wir{' '}
         <Confirmed value={privacy.mailProvider} label="E-Mail-Dienst">
           {privacy.mailProvider}
-        </Confirmed>
-        .{' '}
-        <ReviewNote>
-          Im Google-Admin-Konto die Datenverarbeitungsbedingungen (Cloud Data Processing Addendum)
-          akzeptieren; eine mögliche Übermittlung in die USA rechtlich prüfen lassen.
-        </ReviewNote>{' '}
-        Auf dem Webserver werden die Formularinhalte nicht gespeichert. Anfragen bewahren wir auf,
-        solange es für die Bearbeitung erforderlich ist, und löschen sie anschließend nach{' '}
+        </Confirmed>{' '}
+        (siehe Abschnitt 8). Auf dem Webserver werden die Formularinhalte nicht gespeichert.
+        Anfragen bewahren wir auf, solange es für die Bearbeitung erforderlich ist, und löschen sie
+        anschließend nach{' '}
         <Confirmed value={privacy.requestRetention} label="Speicherdauer der Anfragen">
           {privacy.requestRetention}
         </Confirmed>
@@ -217,10 +222,43 @@ export default async function DatenschutzPage({ params }: LangParams) {
         Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben zur
         Bearbeitung Ihres Anliegens auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (bei Bezug zu einem
         Vertrag oder vorvertraglichen Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO (allgemeine
-        Anfragen).
+        Anfragen). E-Mails löschen wir, wenn Ihr Anliegen erledigt ist, spätestens nach{' '}
+        <Confirmed value={privacy.requestRetention} label="Speicherdauer der Anfragen">
+          {privacy.requestRetention}
+        </Confirmed>
+        , sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
       </p>
 
-      <h2>8. Kartenlink (OpenStreetMap)</h2>
+      <h2>8. Empfänger und E-Mail-Postfach</h2>
+      <p>
+        Innerhalb von {company.name} erhalten nur die Personen Zugriff auf Ihre Daten, die sie für
+        die Bearbeitung Ihres Anliegens benötigen. Wir verkaufen Ihre Daten nicht und geben sie
+        nicht zu Werbezwecken weiter. Als Auftragsverarbeiter nach Art. 28 DSGVO setzen wir ein:
+      </p>
+      <ul>
+        <li>Render Services, Inc. für den Betrieb der Website (siehe Abschnitt 4),</li>
+        <li>
+          Google Ireland Limited (Google Workspace) für unser E-Mail-Postfach und für die Zustellung
+          der Formulare.
+        </li>
+      </ul>
+      <p>
+        Formularanfragen, Bewerbungen und E-Mails an uns werden in unserem Google-Workspace-Postfach
+        gespeichert. Google kann Daten auch auf Servern der Google LLC in den USA verarbeiten.
+        Google LLC ist nach dem EU-U.S. Data Privacy Framework zertifiziert; ergänzend gelten die
+        Standarddatenschutzklauseln der EU-Kommission (Art. 45 und Art. 46 DSGVO).{' '}
+        <ReviewNote>
+          Im Google-Admin-Konto die Datenverarbeitungsbedingungen (Cloud Data Processing Addendum)
+          akzeptieren und diesen Abschnitt rechtlich prüfen lassen.
+        </ReviewNote>
+      </p>
+      <p>
+        Die Angaben in den Formularen sind freiwillig. Ohne Name und Kontaktmöglichkeit können wir
+        Ihre Anfrage oder Bewerbung jedoch nicht bearbeiten. Eine gesetzliche oder vertragliche
+        Pflicht zur Bereitstellung besteht nicht.
+      </p>
+
+      <h2>9. Kartenlink (OpenStreetMap)</h2>
       <p>
         Auf unserer Kontaktseite verlinken wir unsere Anschrift auf OpenStreetMap. Die Karte ist
         nicht eingebettet; erst wenn Sie den Link anklicken, öffnet sich die Website der
@@ -236,7 +274,7 @@ export default async function DatenschutzPage({ params }: LangParams) {
         .
       </p>
 
-      <h2>9. Ihre Rechte</h2>
+      <h2>10. Ihre Rechte</h2>
       <p>Sie haben im Rahmen der gesetzlichen Vorgaben jederzeit das Recht auf</p>
       <ul>
         <li>Auskunft über Ihre bei uns gespeicherten Daten (Art. 15 DSGVO),</li>
@@ -262,13 +300,13 @@ export default async function DatenschutzPage({ params }: LangParams) {
         ).
       </p>
 
-      <h2>10. Keine automatisierte Entscheidungsfindung</h2>
+      <h2>11. Keine automatisierte Entscheidungsfindung</h2>
       <p>
         Wir treffen keine Entscheidungen, die ausschließlich auf einer automatisierten Verarbeitung
         einschließlich Profiling beruhen (Art. 22 DSGVO).
       </p>
 
-      <h2>11. Aktualität dieser Datenschutzerklärung</h2>
+      <h2>12. Aktualität dieser Datenschutzerklärung</h2>
       <p>
         Stand: {privacy.lastUpdated}. Wir passen diese Datenschutzerklärung an, wenn sich die
         Website oder die eingesetzte Technik ändert. Es gilt die jeweils hier veröffentlichte

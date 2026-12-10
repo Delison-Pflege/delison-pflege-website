@@ -49,7 +49,7 @@ export const company = {
  * "Datenschutzerklärung passend zur tatsächlichen Technik"). Fill in before launch.
  */
 export const privacy = {
-  lastUpdated: '9. Dezember 2026',
+  lastUpdated: '10. Dezember 2026',
   /** Hosting company and location (live site: Render, region frankfurt – see render.yaml) */
   hostingProvider: 'Render Services, Inc. (USA), Serverstandort Frankfurt am Main, Deutschland' as
     string | null,

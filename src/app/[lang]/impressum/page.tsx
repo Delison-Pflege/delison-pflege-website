@@ -79,23 +79,28 @@ export default async function ImpressumPage({ params }: LangParams) {
         Registernummer: {registerNumber}
       </p>
 
-      {vatId && (
+      {vatId ? (
         <>
           <h2>Umsatzsteuer-Identifikationsnummer</h2>
           <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {vatId}</p>
         </>
+      ) : (
+        <p>
+          <ReviewNote>
+            Hat DELISON eine Umsatzsteuer-Identifikationsnummer? Falls ja, muss sie hier stehen
+            (src/content/site.ts, legal.vatId). Pflegeleistungen sind oft umsatzsteuerfrei – dann
+            entfällt die Angabe.
+          </ReviewNote>
+        </p>
       )}
 
-      {contentResponsible && (
-        <>
-          <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-          <p>
-            {contentResponsible}
-            <br />
-            Anschrift wie oben
-          </p>
-        </>
-      )}
+      <p>
+        <ReviewNote>
+          Juristisch prüfen, ob eine zuständige Aufsichtsbehörde (§ 5 Abs. 1 Nr. 3 DDG) oder die
+          Versorgungsverträge mit den Pflege- und Krankenkassen (§ 72 SGB XI, § 132a SGB V) genannt
+          werden sollen – nur mit Angaben, die DELISON bestätigt.
+        </ReviewNote>
+      </p>
 
       <h2>Verbraucherstreitbeilegung</h2>
       <p>
@@ -108,9 +113,7 @@ export default async function ImpressumPage({ params }: LangParams) {
       </p>
 
       <h2>Bildnachweise</h2>
-      <p>
-        Logo: {company.name}.
-      </p>
+      <p>Logo: {company.name}.</p>
       <p>
         Fotos (Symbolbilder): Unsplash, Unsplash-Lizenz – Age Cymru, Centers for Disease Control and
         Prevention (CDC), Maria Luísa Queiroz. Die abgebildeten Personen sind keine Mitarbeitenden
