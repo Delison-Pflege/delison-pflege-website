@@ -93,6 +93,18 @@ export function missingLegalItems(): { page: 'impressum' | 'datenschutz'; label:
   return missing
 }
 
+/**
+ * Berlin districts (Bezirke) DELISON serves – used for Google's structured data (local SEO).
+ * The visible texts and the map are in src/i18n and src/components/AreaIllustration.tsx;
+ * change all three together. Neukölln: only parts of it.
+ */
+export const serviceDistricts = [
+  'Treptow-Köpenick',
+  'Marzahn-Hellersdorf',
+  'Lichtenberg',
+  'Neukölln',
+]
+
 export type NavItem = { label: string; href: string; description?: string }
 
 /*
@@ -145,10 +157,12 @@ export const serviceDetails: {
   { key: 'beratung', icon: 'chat', href: '/kontakt/#anfrage' },
 ]
 
-export type NavKey = 'home' | 'services' | 'about' | 'career' | 'contact'
+export type NavKey = 'home' | 'services' | 'partners' | 'about' | 'career' | 'contact'
 export const mainNav: { key: NavKey; href: string; hasServices?: boolean }[] = [
   { key: 'home', href: '/' },
   { key: 'services', href: '/intensivpflege/', hasServices: true },
+  // Clinic partnerships matter most to DELISON (update request 2026-12-12): in the main menu
+  { key: 'partners', href: '/kooperationspartner/' },
   { key: 'about', href: '/ueber-uns/' },
   { key: 'career', href: '/karriere/' },
   { key: 'contact', href: '/kontakt/' },

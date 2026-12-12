@@ -63,7 +63,7 @@ export const home = {
   area: {
     eyebrow: 'Versorgungsgebiet',
     title: 'Pflege in Ihrer Nähe',
-    text: 'Unser ambulantes Versorgungsgebiet umfasst insbesondere Treptow-Köpenick und ausgewählte angrenzende Bereiche Neuköllns. Ob eine Versorgung an Ihrem Wohnort möglich ist, klären wir gerne persönlich.',
+    text: 'Unser ambulantes Versorgungsgebiet umfasst insbesondere Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg und ausgewählte angrenzende Bereiche Neuköllns. Ob eine Versorgung an Ihrem Wohnort möglich ist, klären wir gerne persönlich.',
     cta: 'Versorgung an meinem Wohnort klären',
     caption: 'Schematische Darstellung · keine verbindliche flächendeckende Zusage',
   },

@@ -11,10 +11,12 @@ import {
   company,
   jobProfiles,
   serviceDetails,
+  serviceDistricts,
   services,
   siteUrl,
 } from '@/content/site'
 import { type Locale, localePath } from '@/i18n/config'
+import type { Dictionary } from '@/i18n/dictionaries'
 import { requestFormTexts } from '@/i18n/form-texts'
 import { type LangParams, pageMetadata, resolve } from '@/i18n/server'
 
@@ -24,14 +26,39 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 /** Structured data – only confirmed facts (brief section 11). Empty values are left out. */
-function OrganizationJsonLd({ lang }: { lang: Locale }) {
+function OrganizationJsonLd({ lang, t }: { lang: Locale; t: Dictionary }) {
   const { street, postalCode, city } = company.address
   const data = {
     '@context': 'https://schema.org',
     '@type': 'MedicalBusiness',
+    '@id': `${siteUrl}/#organization`,
     name: company.name,
+    alternateName: 'DELISON Pflegedienst',
+    description: t.meta.siteDescription,
     url: `${siteUrl}${localePath(lang, '/')}`,
-    areaServed: { '@type': 'City', name: 'Berlin' },
+    logo: `${siteUrl}/brand/delison-logo.png`,
+    image: `${siteUrl}/brand/delison-logo.png`,
+    // Local SEO: the districts DELISON serves (update request 2026-12-12) plus Berlin as a whole
+    areaServed: [
+      { '@type': 'City', name: 'Berlin' },
+      ...serviceDistricts.map((name) => ({
+        '@type': 'AdministrativeArea',
+        name: `${name}, Berlin`,
+      })),
+    ],
+    // The three services, named as on their pages
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: t.nav.services,
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: t.services[s.key].label,
+          url: `${siteUrl}${localePath(lang, s.href)}`,
+        },
+      })),
+    },
     ...(company.phoneHref && { telephone: company.phoneHref }),
     ...(company.email && { email: company.email }),
     ...(street &&
@@ -61,7 +88,7 @@ export default async function HomePage({ params }: LangParams) {
 
   return (
     <>
-      <OrganizationJsonLd lang={lang} />
+      <OrganizationJsonLd lang={lang} t={t} />
 
       {/* HERO */}
       <section className="hero" aria-labelledby="h-hero">
@@ -146,6 +173,36 @@ export default async function HomePage({ params }: LangParams) {
                 </li>
               )
             })}
+          </ul>
+        </div>
+      </section>
+
+      {/* FÜR KLINIKEN & PARTNER – placed high up: these partnerships matter most to DELISON */}
+      <section className="section partners-band" aria-labelledby="h-partner">
+        <div className="container split-even">
+          <div>
+            <p className="eyebrow">{t.pages.kooperationspartner.hero.eyebrow}</p>
+            <h2 id="h-partner">{t.pages.kooperationspartner.hero.title}</h2>
+            <p className="lead">{t.pages.kooperationspartner.hero.text}</p>
+            <div className="actions">
+              <Link className="btn btn-primary" href={L('/kooperationspartner/#anfrage')}>
+                {t.pages.kooperationspartner.hero.cta}
+                <Icon name="arrow" />
+              </Link>
+              <Link className="btn btn-secondary" href={L('/kooperationspartner/')}>
+                {t.ui.learnMore}
+              </Link>
+            </div>
+          </div>
+          <ul className="partner-grid partner-grid-2">
+            {t.pages.kooperationspartner.partners.items.map((p) => (
+              <li key={p.label}>
+                <span className="ic">
+                  <Icon name={p.icon} />
+                </span>
+                {p.label}
+              </li>
+            ))}
           </ul>
         </div>
       </section>

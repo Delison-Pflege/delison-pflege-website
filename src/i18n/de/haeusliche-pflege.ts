@@ -10,9 +10,9 @@ import type { IconName } from '@/content/site'
  */
 export const haeuslichePflege = {
   meta: {
-    title: 'Ambulanter Pflegedienst Treptow-Köpenick | DELISON',
+    title: 'Ambulanter Pflegedienst Berlin | DELISON',
     description:
-      'Häusliche Pflege nach SGB XI in Berlin Treptow-Köpenick: Körperpflege, Betreuung und hauswirtschaftliche Unterstützung im eigenen Zuhause. Jetzt persönlich beraten lassen.',
+      'Häusliche Pflege nach SGB XI in Berlin – Treptow-Köpenick, Marzahn-Hellersdorf und Lichtenberg: Körperpflege, Betreuung und hauswirtschaftliche Unterstützung im eigenen Zuhause. Jetzt persönlich beraten lassen.',
   },
   hero: {
     eyebrow: 'Leistungen · Nach SGB XI',

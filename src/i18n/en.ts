@@ -74,6 +74,9 @@ export const en: Dictionary = {
   },
 
   serviceAreas: [
+    'Lichtenberg',
+    'Marzahn',
+    'Hellersdorf',
     'Adlershof',
     'Köpenick',
     'Friedrichshagen',
@@ -83,7 +86,7 @@ export const en: Dictionary = {
     'Parts of Neukölln',
   ],
   areaMap: {
-    label: 'Schematic map of the service area in south-east Berlin',
+    label: 'Schematic map of the service area in east and south-east Berlin',
     neukoelln: 'Neukölln (parts)',
   },
 
@@ -322,7 +325,7 @@ export const en: Dictionary = {
       area: {
         eyebrow: 'Service area',
         title: 'Care near you',
-        text: 'Our home care service area mainly covers Treptow-Köpenick and selected neighbouring parts of Neukölln. We are happy to check personally whether we can provide care where you live.',
+        text: 'Our home care service area mainly covers Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg and selected neighbouring parts of Neukölln. We are happy to check personally whether we can provide care where you live.',
         cta: 'Check care at my address',
         caption: 'Schematic map · not a binding promise to cover the whole area',
       },
@@ -428,9 +431,9 @@ export const en: Dictionary = {
 
     haeuslichePflege: {
       meta: {
-        title: 'Home care service Treptow-Köpenick | DELISON',
+        title: 'Home care service Berlin | DELISON',
         description:
-          'Home care under SGB XI in Berlin Treptow-Köpenick: personal care, companionship and household help in your own home. Get personal advice now.',
+          'Home care under SGB XI in Berlin – Treptow-Köpenick, Marzahn-Hellersdorf and Lichtenberg: personal care, companionship and household help in your own home. Get personal advice now.',
       },
       hero: {
         eyebrow: 'Services · Under SGB XI',
@@ -621,8 +624,8 @@ export const en: Dictionary = {
       },
       area: {
         eyebrow: 'Service area',
-        title: 'Here for you in south-east Berlin',
-        text: 'Our home care service area mainly covers Treptow-Köpenick and selected neighbouring parts of Neukölln. We are happy to check personally whether we can provide care where you live.',
+        title: 'Here for you in east and south-east Berlin',
+        text: 'Our home care service area mainly covers Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg and selected neighbouring parts of Neukölln. We are happy to check personally whether we can provide care where you live.',
         caption: 'Schematic map · not a binding promise to cover the whole area',
       },
       cta: {
@@ -703,7 +706,7 @@ export const en: Dictionary = {
       area: {
         eyebrow: 'Service area',
         title: 'Where we provide care',
-        text: 'Our home care service area mainly covers Treptow-Köpenick and selected neighbouring parts of Neukölln. Whether we can provide care where your patient lives is checked case by case.',
+        text: 'Our home care service area mainly covers Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg and selected neighbouring parts of Neukölln. Whether we can provide care where your patient lives is checked case by case.',
         caption: 'Schematic map · not a binding promise to cover the whole area',
       },
       request: {

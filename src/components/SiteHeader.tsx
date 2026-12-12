@@ -88,6 +88,7 @@ export function SiteHeader({
   }, [menuOpen])
 
   const L = (href: string) => localePath(lang, href)
+  const desktopNav = nav.filter((item) => item.href !== '/')
   const requestLink = L(requestHref(path))
   const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href))
 
@@ -98,7 +99,9 @@ export function SiteHeader({
 
         <nav className="nav" aria-label={labels.mainNav}>
           <ul>
-            {nav.map((item) =>
+            {/* "Startseite" only in the mobile menu: on desktop the logo leads home, which leaves
+                room for "Für Kliniken & Partner" in every language */}
+            {desktopNav.map((item) =>
               item.children ? (
                 <li key={item.key} ref={subRef} className="has-sub">
                   <button

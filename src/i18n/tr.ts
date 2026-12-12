@@ -73,6 +73,9 @@ export const tr: Dictionary = {
   },
 
   serviceAreas: [
+    'Lichtenberg',
+    'Marzahn',
+    'Hellersdorf',
     'Adlershof',
     'Köpenick',
     'Friedrichshagen',
@@ -82,7 +85,7 @@ export const tr: Dictionary = {
     'Neukölln’ün bazı bölgeleri',
   ],
   areaMap: {
-    label: 'Berlin’in güneydoğusundaki hizmet bölgesinin şematik haritası',
+    label: 'Berlin’in doğusu ve güneydoğusundaki hizmet bölgesinin şematik haritası',
     neukoelln: 'Neukölln (bazı bölgeler)',
   },
 
@@ -325,7 +328,7 @@ export const tr: Dictionary = {
       area: {
         eyebrow: 'Hizmet bölgesi',
         title: 'Size yakın bakım',
-        text: 'Evde bakım hizmet bölgemiz özellikle Treptow-Köpenick ve Neukölln’ün seçilmiş komşu bölgelerini kapsar. Oturduğunuz yerde bakım mümkün olup olmadığını sizinle kişisel olarak netleştiririz.',
+        text: 'Evde bakım hizmet bölgemiz özellikle Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg ve Neukölln’ün seçilmiş komşu bölgelerini kapsar. Oturduğunuz yerde bakım mümkün olup olmadığını sizinle kişisel olarak netleştiririz.',
         cta: 'Adresimde bakım mümkün mü?',
         caption: 'Şematik gösterim · tüm bölge için bağlayıcı bir taahhüt değildir',
       },
@@ -438,9 +441,9 @@ export const tr: Dictionary = {
 
     haeuslichePflege: {
       meta: {
-        title: 'Evde bakım hizmeti Treptow-Köpenick | DELISON',
+        title: 'Evde bakım hizmeti Berlin | DELISON',
         description:
-          'Berlin Treptow-Köpenick’te SGB XI kapsamında evde bakım: kişisel bakım, refakat ve ev işlerinde destek. Hemen kişisel danışmanlık alın.',
+          'Berlin’de (Treptow-Köpenick, Marzahn-Hellersdorf ve Lichtenberg) SGB XI kapsamında evde bakım: kişisel bakım, refakat ve ev işlerinde destek. Hemen kişisel danışmanlık alın.',
       },
       hero: {
         eyebrow: 'Hizmetler · SGB XI kapsamında',
@@ -630,8 +633,8 @@ export const tr: Dictionary = {
       },
       area: {
         eyebrow: 'Hizmet bölgesi',
-        title: 'Berlin’in güneydoğusunda sizin için buradayız',
-        text: 'Evde bakım hizmet bölgemiz özellikle Treptow-Köpenick ve Neukölln’ün seçilmiş komşu bölgelerini kapsar. Oturduğunuz yerde bakım mümkün olup olmadığını sizinle kişisel olarak netleştiririz.',
+        title: 'Berlin’in doğusunda ve güneydoğusunda sizin için buradayız',
+        text: 'Evde bakım hizmet bölgemiz özellikle Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg ve Neukölln’ün seçilmiş komşu bölgelerini kapsar. Oturduğunuz yerde bakım mümkün olup olmadığını sizinle kişisel olarak netleştiririz.',
         caption: 'Şematik gösterim · tüm bölge için bağlayıcı bir taahhüt değildir',
       },
       cta: {
@@ -712,7 +715,7 @@ export const tr: Dictionary = {
       area: {
         eyebrow: 'Hizmet bölgesi',
         title: 'Nerede bakım veriyoruz',
-        text: 'Evde bakım hizmet bölgemiz özellikle Treptow-Köpenick ve Neukölln’ün seçilmiş komşu bölgelerini kapsar. Hastanızın oturduğu yerde bakımın mümkün olup olmadığını vaka bazında netleştiririz.',
+        text: 'Evde bakım hizmet bölgemiz özellikle Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg ve Neukölln’ün seçilmiş komşu bölgelerini kapsar. Hastanızın oturduğu yerde bakımın mümkün olup olmadığını vaka bazında netleştiririz.',
         caption: 'Şematik gösterim · tüm bölge için bağlayıcı bir taahhüt değildir',
       },
       request: {

@@ -73,6 +73,9 @@ export const hr: Dictionary = {
   },
 
   serviceAreas: [
+    'Lichtenberg',
+    'Marzahn',
+    'Hellersdorf',
     'Adlershof',
     'Köpenick',
     'Friedrichshagen',
@@ -82,7 +85,7 @@ export const hr: Dictionary = {
     'Dijelovi Neuköllna',
   ],
   areaMap: {
-    label: 'Shematski prikaz područja usluga na jugoistoku Berlina',
+    label: 'Shematski prikaz područja usluga na istoku i jugoistoku Berlina',
     neukoelln: 'Neukölln (dijelovi)',
   },
 
@@ -323,7 +326,7 @@ export const hr: Dictionary = {
       area: {
         eyebrow: 'Područje usluga',
         title: 'Njega u Vašoj blizini',
-        text: 'Naše područje njege u kući obuhvaća prije svega Treptow-Köpenick i odabrane susjedne dijelove Neuköllna. Je li njega moguća u Vašem mjestu stanovanja, rado ćemo osobno provjeriti.',
+        text: 'Naše područje njege u kući obuhvaća prije svega Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg i odabrane susjedne dijelove Neuköllna. Je li njega moguća u Vašem mjestu stanovanja, rado ćemo osobno provjeriti.',
         cta: 'Provjerite njegu na mojoj adresi',
         caption: 'Shematski prikaz · nije obvezujuće obećanje za cijelo područje',
       },
@@ -433,9 +436,9 @@ export const hr: Dictionary = {
 
     haeuslichePflege: {
       meta: {
-        title: 'Služba njege u kući Treptow-Köpenick | DELISON',
+        title: 'Služba njege u kući Berlin | DELISON',
         description:
-          'Njega u kući prema SGB XI u Berlinu Treptow-Köpenick: tjelesna njega, društvo i pomoć u kućanstvu u vlastitom domu. Zatražite osobno savjetovanje.',
+          'Njega u kući prema SGB XI u Berlinu – Treptow-Köpenick, Marzahn-Hellersdorf i Lichtenberg: tjelesna njega, društvo i pomoć u kućanstvu u vlastitom domu. Zatražite osobno savjetovanje.',
       },
       hero: {
         eyebrow: 'Usluge · Prema SGB XI',
@@ -626,8 +629,8 @@ export const hr: Dictionary = {
       },
       area: {
         eyebrow: 'Područje usluga',
-        title: 'Tu smo za Vas na jugoistoku Berlina',
-        text: 'Naše područje njege u kući obuhvaća prije svega Treptow-Köpenick i odabrane susjedne dijelove Neuköllna. Je li njega moguća u Vašem mjestu stanovanja, rado ćemo osobno provjeriti.',
+        title: 'Tu smo za Vas na istoku i jugoistoku Berlina',
+        text: 'Naše područje njege u kući obuhvaća prije svega Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg i odabrane susjedne dijelove Neuköllna. Je li njega moguća u Vašem mjestu stanovanja, rado ćemo osobno provjeriti.',
         caption: 'Shematski prikaz · nije obvezujuće obećanje za cijelo područje',
       },
       cta: {
@@ -708,7 +711,7 @@ export const hr: Dictionary = {
       area: {
         eyebrow: 'Područje usluga',
         title: 'Gdje pružamo njegu',
-        text: 'Naše područje njege u kući obuhvaća prije svega Treptow-Köpenick i odabrane susjedne dijelove Neuköllna. Je li njega moguća u mjestu stanovanja Vaše pacijentice ili pacijenta, provjeravamo za svaki slučaj posebno.',
+        text: 'Naše područje njege u kući obuhvaća prije svega Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg i odabrane susjedne dijelove Neuköllna. Je li njega moguća u mjestu stanovanja Vaše pacijentice ili pacijenta, provjeravamo za svaki slučaj posebno.',
         caption: 'Shematski prikaz · nije obvezujuće obećanje za cijelo područje',
       },
       request: {

@@ -73,6 +73,9 @@ export const ro: Dictionary = {
   },
 
   serviceAreas: [
+    'Lichtenberg',
+    'Marzahn',
+    'Hellersdorf',
     'Adlershof',
     'Köpenick',
     'Friedrichshagen',
@@ -82,7 +85,7 @@ export const ro: Dictionary = {
     'Părți din Neukölln',
   ],
   areaMap: {
-    label: 'Reprezentare schematică a zonei deservite în sud-estul Berlinului',
+    label: 'Reprezentare schematică a zonei deservite în estul și sud-estul Berlinului',
     neukoelln: 'Neukölln (parțial)',
   },
 
@@ -330,7 +333,7 @@ export const ro: Dictionary = {
       area: {
         eyebrow: 'Zona deservită',
         title: 'Îngrijire în apropierea dumneavoastră',
-        text: 'Zona noastră de îngrijire la domiciliu cuprinde în principal Treptow-Köpenick și părți învecinate selectate din Neukölln. Verificăm cu plăcere personal dacă îngrijirea este posibilă la adresa dumneavoastră.',
+        text: 'Zona noastră de îngrijire la domiciliu cuprinde în principal Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg și părți învecinate selectate din Neukölln. Verificăm cu plăcere personal dacă îngrijirea este posibilă la adresa dumneavoastră.',
         cta: 'Verificați îngrijirea la adresa mea',
         caption: 'Reprezentare schematică · nu este o promisiune obligatorie pentru întreaga zonă',
       },
@@ -440,9 +443,9 @@ export const ro: Dictionary = {
 
     haeuslichePflege: {
       meta: {
-        title: 'Serviciu de îngrijire la domiciliu Treptow-Köpenick | DELISON',
+        title: 'Serviciu de îngrijire la domiciliu Berlin | DELISON',
         description:
-          'Îngrijire la domiciliu conform SGB XI în Berlin Treptow-Köpenick: îngrijire corporală, însoțire și ajutor în gospodărie în propria locuință. Solicitați consiliere personală.',
+          'Îngrijire la domiciliu conform SGB XI în Berlin – Treptow-Köpenick, Marzahn-Hellersdorf și Lichtenberg: îngrijire corporală, însoțire și ajutor în gospodărie în propria locuință. Solicitați consiliere personală.',
       },
       hero: {
         eyebrow: 'Servicii · Conform SGB XI',
@@ -633,8 +636,8 @@ export const ro: Dictionary = {
       },
       area: {
         eyebrow: 'Zona deservită',
-        title: 'Suntem aici pentru dumneavoastră în sud-estul Berlinului',
-        text: 'Zona noastră de îngrijire la domiciliu cuprinde în principal Treptow-Köpenick și părți învecinate selectate din Neukölln. Verificăm cu plăcere personal dacă îngrijirea este posibilă la adresa dumneavoastră.',
+        title: 'Suntem aici pentru dumneavoastră în estul și sud-estul Berlinului',
+        text: 'Zona noastră de îngrijire la domiciliu cuprinde în principal Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg și părți învecinate selectate din Neukölln. Verificăm cu plăcere personal dacă îngrijirea este posibilă la adresa dumneavoastră.',
         caption: 'Reprezentare schematică · nu este o promisiune obligatorie pentru întreaga zonă',
       },
       cta: {
@@ -715,7 +718,7 @@ export const ro: Dictionary = {
       area: {
         eyebrow: 'Zona deservită',
         title: 'Unde oferim îngrijire',
-        text: 'Zona noastră de îngrijire la domiciliu cuprinde în principal Treptow-Köpenick și părți învecinate selectate din Neukölln. Dacă îngrijirea este posibilă la domiciliul pacientei sau pacientului dumneavoastră verificăm de la caz la caz.',
+        text: 'Zona noastră de îngrijire la domiciliu cuprinde în principal Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg și părți învecinate selectate din Neukölln. Dacă îngrijirea este posibilă la domiciliul pacientei sau pacientului dumneavoastră verificăm de la caz la caz.',
         caption: 'Reprezentare schematică · nu este o promisiune obligatorie pentru întreaga zonă',
       },
       request: {

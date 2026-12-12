@@ -75,6 +75,9 @@ export const common = {
 
   /** Districts of the service area (place names stay German) */
   serviceAreas: [
+    'Lichtenberg',
+    'Marzahn',
+    'Hellersdorf',
     'Adlershof',
     'Köpenick',
     'Friedrichshagen',
@@ -84,7 +87,7 @@ export const common = {
     'Teile Neuköllns',
   ],
   areaMap: {
-    label: 'Schematische Darstellung des Versorgungsgebiets im Südosten Berlins',
+    label: 'Schematische Darstellung des Versorgungsgebiets im Osten und Südosten Berlins',
     neukoelln: 'Neukölln (Teile)',
   },
 

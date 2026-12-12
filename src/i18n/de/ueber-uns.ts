@@ -66,8 +66,8 @@ export const ueberUns = {
   },
   area: {
     eyebrow: 'Versorgungsgebiet',
-    title: 'Für Sie da im Südosten Berlins',
-    text: 'Unser ambulantes Versorgungsgebiet umfasst insbesondere Treptow-Köpenick und ausgewählte angrenzende Bereiche Neuköllns. Ob eine Versorgung an Ihrem Wohnort möglich ist, klären wir gerne persönlich.',
+    title: 'Für Sie da im Osten und Südosten Berlins',
+    text: 'Unser ambulantes Versorgungsgebiet umfasst insbesondere Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg und ausgewählte angrenzende Bereiche Neuköllns. Ob eine Versorgung an Ihrem Wohnort möglich ist, klären wir gerne persönlich.',
     caption: 'Schematische Darstellung · keine verbindliche flächendeckende Zusage',
   },
   cta: {

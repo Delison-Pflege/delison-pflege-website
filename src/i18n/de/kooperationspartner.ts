@@ -80,7 +80,7 @@ export const kooperationspartner = {
   area: {
     eyebrow: 'Versorgungsgebiet',
     title: 'Wo wir versorgen',
-    text: 'Unser ambulantes Versorgungsgebiet umfasst insbesondere Treptow-Köpenick und ausgewählte angrenzende Bereiche Neuköllns. Ob eine Versorgung am Wohnort Ihrer Patientin oder Ihres Patienten möglich ist, klären wir im Einzelfall.',
+    text: 'Unser ambulantes Versorgungsgebiet umfasst insbesondere Treptow-Köpenick, Marzahn-Hellersdorf, Lichtenberg und ausgewählte angrenzende Bereiche Neuköllns. Ob eine Versorgung am Wohnort Ihrer Patientin oder Ihres Patienten möglich ist, klären wir im Einzelfall.',
     caption: 'Schematische Darstellung · keine verbindliche flächendeckende Zusage',
   },
   request: {
